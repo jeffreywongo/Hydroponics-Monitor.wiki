@@ -24,7 +24,7 @@ Flashing this disk image will differ based on your computer's OS. This website c
 **Do not remove the microSD before enabling ssh.**
 
 ### Enabling SSH
-It would be more convenient to access the pi from a computer rather than connecting a separate, keyboard, mouse, and monitor directly to it. To access it from your computer, ssh will be used. Put simply, ssh allows for remotely access another computer from your own.
+It would be more convenient to access the pi from a computer rather than connecting a separate keyboard, mouse, and monitor directly to it. To access it from your computer, ssh will be used. Put simply, ssh allows for remotely access another computer from your own.
 
 To enable ssh on the pi, navigate to the root (highest level) directory of the microSD and create an empty file called `ssh`.
 
@@ -49,4 +49,6 @@ By default, the username should be 'pi' & the password should be 'raspberry'. (T
 
 Congratulations! You now have access to the pi.
 
+Command line access might be enough but in most cases it's better to have an interactive UI. VNC Viewer (https://www.realvnc.com/en/connect/download/viewer/) provides a desktop interface (kinda like a VM) for the pi.
 
+Once it's installed, follow these instructions (https://www.raspberrypi.org/documentation/remote-access/vnc/) to enable VNC server on the pi and use its IP address to launch the desktop.
