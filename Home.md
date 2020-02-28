@@ -36,7 +36,7 @@ At this point, you can remove the microSD.
 
 PuTTY is a program that makes using ssh easier. Install it from here: https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
 
-### Connecting to the Raspberry Pi 2
+### Connecting to the Raspberry Pi 2 (Ethernet)
 To remotely connect to the pi, it must first be connected to the internet. This can be done using a wifi chip or an Ethernet cable connecting to an outlet or a router.
 
 You then have to find the IP address of the raspberry pi. There are many ways to do this. One of them is to download the Fing app on your mobile device and run a network scan. You should see the pi under the name 'Raspberry' with its IP below it.
@@ -52,3 +52,8 @@ Congratulations! You now have access to the pi.
 Command line access might be enough but in most cases it's better to have an interactive UI. VNC Viewer (https://www.realvnc.com/en/connect/download/viewer/) provides a desktop interface (kinda like a VM) for the pi.
 
 Once it's installed, follow these instructions (https://www.raspberrypi.org/documentation/remote-access/vnc/) to enable VNC server on the pi and use its IP address to launch the desktop.
+
+### Connecting to the Raspberry Pi 2 (Wifi)
+To connect the pi to wifi, we have an Eastech wifi adapter (https://www.amazon.com/Wireless-Adapter-150Mbps-Set-Top-Raspberry/dp/B01KWQAQ00/ref=sr_1_3?keywords=eastech+wifi+adapter&qid=1582860661&sr=8-3). We chose this model because it is compatible with the pi out of the box without having to install any drivers.
+
+Enabling wifi on the pi involves editing 2 files. Assuming you have Ethernet access, log into the pi using PuTTY. Edit the network interface file with the command `sudo nano /etc/network/interfaces`. Within the file, past the following code with the ssid and password of the wifi you want to connect to.
