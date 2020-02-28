@@ -54,6 +54,41 @@ Command line access might be enough but in most cases it's better to have an int
 Once it's installed, follow these instructions (https://www.raspberrypi.org/documentation/remote-access/vnc/) to enable VNC server on the pi and use its IP address to launch the desktop.
 
 ### Connecting to the Raspberry Pi 2 (Wifi)
+This will detail how to connect the pi to eduraom. You will need an external monitor/mouse/keyboard connected to the pi to verify if this works (I know it sucks).
+
 To connect the pi to wifi, we have an Eastech wifi adapter (https://www.amazon.com/Wireless-Adapter-150Mbps-Set-Top-Raspberry/dp/B01KWQAQ00/ref=sr_1_3?keywords=eastech+wifi+adapter&qid=1582860661&sr=8-3). We chose this model because it is compatible with the pi out of the box without having to install any drivers.
 
-Enabling wifi on the pi involves editing 2 files. Assuming you have Ethernet access, log into the pi using PuTTY. Edit the network interface file with the command `sudo nano /etc/network/interfaces`. Within the file, past the following code with the ssid and password of the wifi you want to connect to.
+Two files will be edited. Assuming you have Ethernet access, log into the pi using PuTTY.
+
+Edit the wpa supplicant file with the command `sudo nano /etc/wpa_supplicant/wpa_supplicant.conf`. Within the file, paste the following in the next blank. Fill the `identity` field a gatech email and the `password` field with the matching password.
+
+```
+country=US
+update_config=1
+network={
+ssid="eduroam"
+scan_ssid=1
+key_mgmt=WPA-EAP
+eap=PEAP
+identity="username@gatech.edu"
+password="fakePassword"
+phase1="peaplabel=0"
+phase2="auth=MSCHAPV2"
+}
+```
+Type `ctrl + x` and type `y` to save the file.
+
+Then, edit the network interface file with the command `sudo nano /etc/network/interfaces`. Within the file, paste the following code:
+
+```
+auto wlan0
+allow-hotplug wlan0
+iface wlan0 inet dhcp
+wireless-essid eduroam
+wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
+```
+Type `ctrl + x` and type `y` to save the file.
+
+Shutdown the pi (don't use reboot command since this can corrupt the SD) with the command `sudo shutdown -h` and give it a few seconds. Once it's off, unplug and reconnect the pi to the power supply.
+
+Open the browser and check if the internet works. To use SSH to access the pi externally, find the IP address assigned to the pi with the command `ifconfig wlan0`. The IP is the `inet` field.
